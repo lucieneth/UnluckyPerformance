@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "unlucky-performance-test",
+  "version": "1.0.0",
+  "name": "Unlucky Performance Tests",
+  "description": "Client gametests. Never shipped with the mod.",
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "unlucky.performance.test.PerformanceTests"
+    ]
+  },
+  "depends": {
+    "unlucky-performance": "*"
+  }
+}

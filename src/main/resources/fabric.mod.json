@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "unlucky-performance",
+  "version": "${version}",
+  "name": "Unlucky Performance",
+  "description": "More FPS from skipping work you cannot see. Everything is set up in Video Settings.",
+  "authors": [
+    "Lucien",
+    "Claude"
+  ],
+  "contact": {
+    "homepage": "https://unlucky.life/",
+    "sources": "https://github.com/lucieneth/UnluckyPerformance",
+    "issues": "https://github.com/lucieneth/UnluckyPerformance/issues"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/unlucky-performance/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "unlucky.performance.UnluckyPerformance"
+    ],
+    "sodium:config_api_user": [
+      "unlucky.performance.gui.SodiumPage"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "unlucky-performance.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "unlucky-performance.sodium.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

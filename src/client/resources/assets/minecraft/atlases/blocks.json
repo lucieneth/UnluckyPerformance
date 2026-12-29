@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "prefix": "unlucky-performance/chest/",
+      "source": "entity/chest"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "unlucky-performance/shulker/",
+      "source": "entity/shulker"
+    }
+  ]
+}

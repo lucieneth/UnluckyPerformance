@@ -1,0 +1,57 @@
+# Push a tag like v1.0.1 and this builds the jar with that version and publishes a release with it.
+
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # create the release + upload the jar
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build with the tag's version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "Building Unlucky Performance $VERSION"
+          ./gradlew build -PreleaseVersion="$VERSION"
+      # Release notes come from changelogs/<tag>.md. The game version is only in the title.
+      - name: create github release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # Read, never written. gradle.properties is where the game version lives, so
+          # bumping it there moves the release title with it and the two cannot drift.
+          MC_VERSION="$(sed -n 's/^minecraft_version=//p' gradle.properties | tr -d '[:space:]')"
+          if [ -z "$MC_VERSION" ]; then
+            echo "::error::minecraft_version not found in gradle.properties"
+            exit 1
+          fi
+          TITLE="Unlucky Performance $VERSION - $MC_VERSION"
+          echo "Releasing: $TITLE"
+          NOTES="changelogs/${GITHUB_REF_NAME}.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "$GITHUB_REF_NAME" \
+              "build/libs/unlucky-performance-$VERSION.jar" \
+              --title "$TITLE" \
+              --notes-file "$NOTES"
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              "build/libs/unlucky-performance-$VERSION.jar" \
+              --title "$TITLE" \
+              --generate-notes
+          fi

@@ -1,0 +1,25 @@
+{
+  "required": false,
+  "package": "unlucky.performance.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "unlucky.performance.mixinplugin.MixinSwitch",
+  "client": [
+    "SodiumBlockRendererMixin",
+    "SodiumBuildBuffersMixin",
+    "SodiumChunkRendererMixin",
+    "SodiumMeshBufferMixin",
+    "SodiumMeshingTaskMixin",
+    "SodiumRenderListMixin",
+    "SodiumRenderRegionMixin",
+    "SodiumSectionInfoBuilderMixin",
+    "SodiumSectionInfoMixin",
+    "SodiumSectionManagerMixin",
+    "SodiumTerrainPipelinesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
