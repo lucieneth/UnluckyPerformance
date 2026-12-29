@@ -83,7 +83,7 @@ public final class GeometryCacheTest {
 			server.runCommand("tick unfreeze");
 			server.runCommand(String.format(Locale.ROOT, "tp @p %f %d %f 4 -3", x + 1.83, y, z + 1.27));
 			settle(context, server);
-			differs(first, check(context, module, "moved"), "The player moved");
+			differs(first, check(context, module, "moved", ROUNDED), "The player moved");
 
 			server.runCommand("tick unfreeze");
 			server.runCommand("tp @p %d.5 %d %d.5 0 0".formatted(x, y, z));
@@ -357,8 +357,19 @@ public final class GeometryCacheTest {
 		context.waitTicks(5);
 	}
 
-	/** The scene off, on and off again, all within one tick: torches flicker from tick to tick. Returns the ordinary picture. */
+	/**
+	 * A kept model adds its place in the world on its own, which rounds once more than the game does. Away from whole
+	 * and half blocks that is about a millionth of a block, and a pixel right on an edge can fall on its other side.
+	 * 45 random places gave 4 single pixels at most. Anything really wrong covers far more.
+	 */
+	private static final int ROUNDED = 8;
+
 	private static Path check(ClientGameTestContext context, GeometryCache module, String name) {
+		return check(context, module, name, 0);
+	}
+
+	/** The scene off, on and off again, all within one tick: torches flicker from tick to tick. Returns the ordinary picture. */
+	private static Path check(ClientGameTestContext context, GeometryCache module, String name, int allowed) {
 		return context.computeOnClient(mc -> {
 			MultiThread threads = Features.MULTI_THREAD;
 			// Cached first: switching off empties the cache, and what it kept from before the change is the point.
@@ -370,9 +381,9 @@ public final class GeometryCacheTest {
 				Path file = folder.resolve("geometry_" + name + "_off.png");
 				before.writeToFile(file);
 				cached.writeToFile(folder.resolve("geometry_" + name + "_on.png"));
-				compare(name, before, cached, after);
-				compare(name + " again", before, again, after);
-				compare(name + " with threads", before, both, after);
+				compare(name, before, cached, after, allowed);
+				compare(name + " again", before, again, after, allowed);
+				compare(name + " with threads", before, both, after, allowed);
 				return file;
 			} catch (IOException e) {
 				throw new IllegalStateException(e);
@@ -405,7 +416,7 @@ public final class GeometryCacheTest {
 		return picture[0];
 	}
 
-	static void compare(String name, NativeImage before, NativeImage cached, NativeImage after) {
+	private static void compare(String name, NativeImage before, NativeImage cached, NativeImage after, int allowed) {
 		int moved = 0, wrong = 0, worst = 0, total = before.getWidth() * before.getHeight();
 		for (int py = 0; py < before.getHeight(); py++) {
 			for (int px = 0; px < before.getWidth(); px++) {
@@ -421,7 +432,7 @@ public final class GeometryCacheTest {
 		}
 		LOGGER.info("[geometry] {}: {} of {} pixels moving, {} wrong, by up to {}", name, moved, total, wrong, worst);
 		require(moved < total / 100, "The scene stands still: " + moved);
-		require(wrong == 0, wrong + " pixels differ from the ordinary frame, " + name);
+		require(wrong <= allowed, wrong + " pixels differ from the ordinary frame, " + name);
 	}
 
 	private static void differs(Path one, Path other, String what) {
