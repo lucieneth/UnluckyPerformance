@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="src/main/resources/assets/unlucky-performance/icon.png" alt="" width="128" />
-
-# Unlucky Performance
+<h1><img src=".github/assets/logo.png" alt="Unlucky Performance" width="600" /></h1>
 
 **More FPS for Minecraft, set up right in Video Settings.**
 
