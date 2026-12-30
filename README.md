@@ -68,6 +68,23 @@ Your numbers will differ, and slower or newer graphics cards may gain less.
 These were measured with the same code inside Unlucky Client. Fast terrain gains less while you move
 fast, and next to nothing on an elytra with rockets.
 
+### Measure it on your PC
+
+Open **Video Settings → Unlucky Performance → Run benchmark...** from the title screen. With Sodium, it's
+on the mod's *World and frames* page.
+
+The benchmark is the same for everybody: it makes a temporary world from a fixed seed, visits the same five
+places with the same video settings, and measures your FPS without and with the mod, standing still and looking
+around.
+
+1. Close everything else: browser, Discord, launchers, videos, recording and overlays. Plug in a laptop.
+2. If the page asks for a restart, press **Close the game** and start it again yourself. The page opens by itself.
+3. Press **Start** and leave the mouse and keyboard alone for about 10 minutes. Esc stops it.
+
+At the end you get a table with a **Copy result** button that also copies your hardware, resolution and game version.
+Only compare results with the same resolution. Your settings come back and the world is deleted, even if the
+game closes in the middle. Nothing is uploaded.
+
 ## Works with
 
 - **Iris:** Fast terrain, Geometry cache and Multi-threading are meant to switch themselves off while a shader

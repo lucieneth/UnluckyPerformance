@@ -7,6 +7,7 @@ import net.caffeinemc.mods.sodium.api.config.structure.ConfigBuilder;
 import net.caffeinemc.mods.sodium.api.config.structure.OptionBuilder;
 import net.caffeinemc.mods.sodium.api.config.structure.OptionGroupBuilder;
 import net.caffeinemc.mods.sodium.api.config.structure.OptionPageBuilder;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import unlucky.performance.Features;
@@ -23,9 +24,18 @@ public final class SodiumPage implements ConfigEntryPoint {
 	public void registerConfigLate(ConfigBuilder builder) {
 		if (!UnluckyPerformance.ACTIVE) return;
 		builder.registerOwnModOptions()
-				.addPage(page(builder, "World and frames", Features.FAST_TERRAIN, Features.FRAME_SAVER, Features.WHOLE_FRAMES))
+				.addPage(page(builder, "World and frames", Features.FAST_TERRAIN, Features.FRAME_SAVER, Features.WHOLE_FRAMES)
+						.addOptionGroup(benchmark(builder)))
 				.addPage(page(builder, "Mobs and blocks", Features.GEOMETRY_CACHE, Features.MULTI_THREAD, Features.ITEM_FRAMES))
 				.addPage(page(builder, "Limits", Features.AUTO_DRAW_DISTANCE, Features.FOCUS_FPS));
+	}
+
+	private static OptionGroupBuilder benchmark(ConfigBuilder builder) {
+		return builder.createOptionGroup().setName(BenchmarkScreen.TITLE)
+				.addOption(builder.createExternalButtonOption(id("benchmark")).setName(Component.literal("Run benchmark..."))
+						.setTooltip(Component.literal("Measures your FPS without and with this mod, in the same world for everybody"))
+						.setEnabled(true)
+						.setScreenConsumer(screen -> Minecraft.getInstance().gui.setScreen(new BenchmarkScreen(screen, null))));
 	}
 
 	private static OptionPageBuilder page(ConfigBuilder builder, String name, Feature... features) {

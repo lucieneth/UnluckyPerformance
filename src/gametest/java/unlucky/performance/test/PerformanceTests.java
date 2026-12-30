@@ -21,6 +21,7 @@ public final class PerformanceTests implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		SettingsTest.run(context);
+		if (wanted("Benchmark")) BenchmarkTest.run(context);
 		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 			singleplayer.getConnection().waitForChunksRender();
 			step("FastTerrain", context, singleplayer, FastTerrainTest::run);
@@ -33,10 +34,14 @@ public final class PerformanceTests implements FabricClientGameTest {
 		}
 	}
 
+	private static boolean wanted(String name) {
+		String only = System.getenv("UNLUCKY_ONLY");
+		return only == null || only.equals(name);
+	}
+
 	private static void step(String name, ClientGameTestContext context, TestSingleplayerContext singleplayer,
 			BiConsumer<ClientGameTestContext, TestServerContext> test) {
-		String only = System.getenv("UNLUCKY_ONLY");
-		if (only != null && !only.equals(name)) return;
+		if (!wanted(name)) return;
 		long start = System.nanoTime();
 		test.accept(context, singleplayer.getServer());
 		LOGGER.info("[done] {} in {} s", name, (System.nanoTime() - start) / 1_000_000_000L);

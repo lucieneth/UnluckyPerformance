@@ -5,13 +5,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import unlucky.performance.benchmark.Benchmark;
 import unlucky.performance.util.SpeedTrial;
 
-/** Times whole frames without the wait for the frame limit, see {@link SpeedTrial}. */
+/** Times frames for {@link SpeedTrial}, which leaves out the wait for the frame limit, and for {@link Benchmark}. */
 @Mixin(Minecraft.class)
 public abstract class SpeedTrialMixin {
 	@Inject(method = "renderFrame", at = @At("HEAD"))
 	private void unlucky$beginTrial(CallbackInfo ci) {
+		Benchmark.beginFrame();
 		SpeedTrial.beginFrame();
 	}
 

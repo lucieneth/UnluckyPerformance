@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import net.fabricmc.loader.api.FabricLoader;
+import org.jspecify.annotations.Nullable;
 import unlucky.performance.Features;
 import unlucky.performance.UnluckyPerformance;
 
@@ -35,7 +36,8 @@ public final class Config {
 		}
 	}
 
-	private static void read(JsonObject json) {
+	/** Takes over what the object holds and leaves the rest alone. */
+	public static void read(@Nullable JsonObject json) {
 		if (json == null) return;
 		for (Feature feature : Features.ALL) {
 			if (!(json.get(feature.key()) instanceof JsonObject values)) continue;
@@ -46,7 +48,8 @@ public final class Config {
 		}
 	}
 
-	public static void save() {
+	/** All settings as they are now. */
+	public static JsonObject write() {
 		JsonObject json = new JsonObject();
 		for (Feature feature : Features.ALL) {
 			JsonObject values = new JsonObject();
@@ -54,11 +57,15 @@ public final class Config {
 			for (Setting<?> setting : feature.settings()) values.add(setting.key(), setting.write());
 			json.add(feature.key(), values);
 		}
+		return json;
+	}
+
+	public static void save() {
 		Path file = file();
 		Path next = file.resolveSibling(file.getFileName() + ".tmp");
 		try {
 			Files.createDirectories(file.getParent());
-			Files.writeString(next, GSON.toJson(json));
+			Files.writeString(next, GSON.toJson(write()));
 			Files.move(next, file, StandardCopyOption.REPLACE_EXISTING);
 		} catch (IOException e) {
 			UnluckyPerformance.LOGGER.warn("{} cannot be saved", file, e);

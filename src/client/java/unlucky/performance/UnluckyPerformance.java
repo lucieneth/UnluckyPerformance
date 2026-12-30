@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import unlucky.performance.benchmark.Benchmark;
 import unlucky.performance.hud.HudCache;
 import unlucky.performance.render.cache.TerrainChests;
 import unlucky.performance.settings.Config;
@@ -30,5 +31,6 @@ public final class UnluckyPerformance implements ClientModInitializer {
 		TerrainChests.registerTints();
 		Config.load();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> Features.tick());
+		Benchmark.register();
 	}
 }

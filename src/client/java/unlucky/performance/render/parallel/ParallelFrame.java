@@ -263,6 +263,11 @@ public final class ParallelFrame {
 		return failed;
 	}
 
+	/** Whether an Iris shader pack is on. */
+	public static boolean shadersOn() {
+		return Shaders.active();
+	}
+
 	/** Iris through reflection: the client does not depend on it. */
 	private static final class Shaders {
 		private static final Method IN_USE;

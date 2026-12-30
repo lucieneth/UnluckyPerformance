@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.CommonComponents;
@@ -36,6 +37,8 @@ public final class PerformanceScreen extends OptionsSubScreen {
 	@Override
 	protected void addOptions() {
 		rows.clear();
+		list.addBig(Button.builder(Component.literal("Run benchmark..."),
+				button -> minecraft.gui.setScreen(new BenchmarkScreen(this, null))).width(Button.BIG_WIDTH).build());
 		for (Feature feature : Features.ALL) {
 			list.addHeader(Component.literal(feature.name).withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD));
 			OptionInstance<Boolean> main = OptionInstance.createBoolean(feature.name,

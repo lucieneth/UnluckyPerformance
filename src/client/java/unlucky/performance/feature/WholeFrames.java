@@ -39,6 +39,16 @@ public class WholeFrames extends Feature {
 		return !surface.isDXGI() && surface.supportedPresentModes().contains(GpuSurface.PresentMode.MAILBOX);
 	}
 
+	/** Whether this window could show whole frames after a restart. */
+	public static boolean available() {
+		return possible(Minecraft.getInstance().windowSurface());
+	}
+
+	/** Whether the window shows whole frames right now. */
+	public boolean running() {
+		return isEnabled() && idleReason() == null;
+	}
+
 	/** The game asks for the mode again before its next frame. */
 	@Override
 	protected void onDisable() {
